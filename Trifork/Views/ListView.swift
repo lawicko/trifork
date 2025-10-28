@@ -17,6 +17,14 @@ struct ListView: View {
     @ObservedObject var viewModel: ViewModel
     @State private var searchText = ""
     @State private var showFavoritesOnly = false
+    @State private var sortingMode: SortingMode = .maxPower
+    
+    enum SortingMode: String, CaseIterable, Identifiable {
+        case distance = "Distance"
+        case maxPower = "Max Power"
+        
+        var id: String { rawValue }
+    }
     
     private var filteredStations: [ChargingStation] {
         var result = chargingStations
@@ -29,7 +37,20 @@ struct ListView: View {
                 $0.id.localizedCaseInsensitiveContains(searchText)
             }
         }
-        return result
+        return sortStations(result)
+    }
+    
+    private func sortStations(_ stations: [ChargingStation]) -> [ChargingStation] {
+        switch sortingMode {
+        case .distance:
+            let userLocation = viewModel.locationService.location
+            return stations.sorted {
+                $0.coordinates.distance(to: userLocation) < $1.coordinates.distance(to: userLocation)
+            }
+            
+        case .maxPower:
+            return stations.sorted { $0.maxPower > $1.maxPower }
+        }
     }
     
     var body: some View {
@@ -40,6 +61,13 @@ struct ListView: View {
             }
             .pickerStyle(.segmented)
             .padding(.horizontal)
+            Picker("Sort by", selection: $sortingMode) {
+                ForEach(SortingMode.allCases) { mode in
+                    Text(mode.rawValue).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
             List {
                 Section(
                     header: LastUpdatedView(lastUpdated: viewModel.lastUpdated),
@@ -47,7 +75,10 @@ struct ListView: View {
                 ) {
                     ForEach(filteredStations) { station in
                         NavigationLink(value: station) {
-                            ChargingStationRow(chargingStation: station)
+                            ChargingStationRow(
+                                chargingStation: station,
+                                distance: station.coordinates.distance(to: viewModel.locationService.location)
+                            )
                         }
                     }
                 }
@@ -77,6 +108,7 @@ struct ListView: View {
     private struct ChargingStationRow: View {
         @Environment(\.modelContext) private var modelContext
         let chargingStation: ChargingStation
+        let distance: Double
         
         var body: some View {
             HStack {
@@ -95,12 +127,17 @@ struct ListView: View {
                         .foregroundColor(chargingStation.isFavorite ? .yellow : .gray)
                 }
                 .buttonStyle(.plain)
-                Text(chargingStation.maxPower.kilowattsFormatted)
-                    .padding(8)
-                    .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(chargingStation.color)
-                    )
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(chargingStation.maxPower.kilowattsFormatted)
+                        .padding(8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(chargingStation.color)
+                        )
+                    Text("\(distance.formatted(.number.precision(.fractionLength(0)))) m")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
             }
         }
         
