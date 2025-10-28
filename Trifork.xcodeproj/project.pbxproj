@@ -27,11 +27,25 @@
 		3B25B53C2EAA5DD7006BB7DD /* Trifork.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Trifork.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B25B5492EAA5DD8006BB7DD /* TriforkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TriforkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B25B5532EAA5DD8006BB7DD /* TriforkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TriforkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B25B5BD2EAA756B006BB7DD /* Trifork-Code-Challenge.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "Trifork-Code-Challenge.md"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3B25B5D62EAE55B6006BB7DD /* Exceptions for "Trifork" folder in "Trifork" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3B25B53B2EAA5DD7006BB7DD /* Trifork */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3B25B53E2EAA5DD7006BB7DD /* Trifork */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3B25B5D62EAE55B6006BB7DD /* Exceptions for "Trifork" folder in "Trifork" target */,
+			);
 			path = Trifork;
 			sourceTree = "<group>";
 		};
@@ -75,6 +89,7 @@
 		3B25B5332EAA5DD7006BB7DD = {
 			isa = PBXGroup;
 			children = (
+				3B25B5BD2EAA756B006BB7DD /* Trifork-Code-Challenge.md */,
 				3B25B53E2EAA5DD7006BB7DD /* Trifork */,
 				3B25B54C2EAA5DD8006BB7DD /* TriforkTests */,
 				3B25B5562EAA5DD8006BB7DD /* TriforkUITests */,
@@ -398,6 +413,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Trifork/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "$(PRODUCT_NAME)";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -442,6 +460,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Trifork/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "$(PRODUCT_NAME)";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
