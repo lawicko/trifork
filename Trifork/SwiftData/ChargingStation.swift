@@ -24,14 +24,23 @@ final class ChargingStation {
     @Attribute var latitude: Double
     @Attribute var longitude: Double
     @Attribute var name: String
+    @Attribute var isFavorite: Bool
     
-    init(id: String, name: String, maxPower: Int, availability: Availability, coordinates: CLLocationCoordinate2D) {
+    init(
+        id: String,
+        name: String,
+        maxPower: Int,
+        availability: Availability,
+        coordinates: CLLocationCoordinate2D,
+        isFavorite: Bool = false
+    ) {
         self.id = id
         self.name = name
         self.maxPower = maxPower
         self.availability = availability
         self.latitude = coordinates.latitude
         self.longitude = coordinates.longitude
+        self.isFavorite = isFavorite
     }
     
     var coordinates: CLLocationCoordinate2D {

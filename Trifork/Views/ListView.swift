@@ -16,9 +16,30 @@ struct ListView: View {
     @Query(sort: [SortDescriptor(\ChargingStation.maxPower, order: .reverse)]) var chargingStations: [ChargingStation]
     @ObservedObject var viewModel: ViewModel
     @State private var searchText = ""
+    @State private var showFavoritesOnly = false
+    
+    private var filteredStations: [ChargingStation] {
+        var result = chargingStations
+        if showFavoritesOnly {
+            result = result.filter { $0.isFavorite }
+        }
+        if !searchText.isEmpty {
+            result = result.filter {
+                $0.name.localizedCaseInsensitiveContains(searchText) ||
+                $0.id.localizedCaseInsensitiveContains(searchText)
+            }
+        }
+        return result
+    }
     
     var body: some View {
         NavigationStack(path: $coordinator.listPath) {
+            Picker("Filter", selection: $showFavoritesOnly) {
+                Text("All").tag(false)
+                Text("Favorites").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
             List {
                 Section(
                     header: LastUpdatedView(lastUpdated: viewModel.lastUpdated),
@@ -54,6 +75,7 @@ struct ListView: View {
     }
     
     private struct ChargingStationRow: View {
+        @Environment(\.modelContext) private var modelContext
         let chargingStation: ChargingStation
         
         var body: some View {
@@ -66,6 +88,13 @@ struct ListView: View {
                         .foregroundColor(.gray)
                 }
                 Spacer()
+                Button {
+                    toggleFavorite(chargingStation)
+                } label: {
+                    Image(systemName: chargingStation.isFavorite ? "star.fill" : "star")
+                        .foregroundColor(chargingStation.isFavorite ? .yellow : .gray)
+                }
+                .buttonStyle(.plain)
                 Text(chargingStation.maxPower.kilowattsFormatted)
                     .padding(8)
                     .background(
@@ -74,13 +103,10 @@ struct ListView: View {
                     )
             }
         }
-    }
-    
-    private var filteredStations: [ChargingStation] {
-        guard !searchText.isEmpty else { return chargingStations }
-        return chargingStations.filter {
-            $0.name.localizedCaseInsensitiveContains(searchText) ||
-            $0.id.localizedCaseInsensitiveContains(searchText)
+        
+        private func toggleFavorite(_ station: ChargingStation) {
+            station.isFavorite.toggle()
+            try? modelContext.save()
         }
     }
 }
